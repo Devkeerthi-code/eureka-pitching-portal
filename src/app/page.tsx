@@ -16,26 +16,21 @@ export default function HomePage() {
         }
       />
       <main className="container">
-        <h1 className="page-title">Eureka! Pitching</h1>
-
-        <div className="card">
-          <div className="card-grid">
-            <div>
-              <div className="label">Date</div>
-              <div className="value">24 August 2026</div>
-            </div>
-            <div>
-              <div className="label">Venue</div>
-              <div className="value">RVCE — CS CRB 303</div>
-            </div>
-            <div>
-              <div className="label">Format</div>
-              <div className="value">3 min pitch · 5 min jury Q&amp;A</div>
-            </div>
+        <div className="masthead">
+          <div className="masthead-eyebrow">E-Cell RVCE · National Entrepreneurship Challenge 2026</div>
+          <h1 className="masthead-title">Eureka! Pitching</h1>
+          <div className="masthead-meta">
+            <span>24 AUG 2026</span>
+            <span className="sep">·</span>
+            <span>RVCE — CS CRB 303</span>
+            <span className="sep">·</span>
+            <span>03:00 PITCH</span>
+            <span className="sep">/</span>
+            <span>05:00 JURY Q&amp;A</span>
           </div>
         </div>
 
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 20 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
           <Link href="/login" className="btn btn-primary">
             Participant Login
           </Link>

@@ -61,7 +61,9 @@ export default async function DashboardPage() {
           </div>
           <div>
             <div className="label">Team ID</div>
-            <div className="value">{team.team_id}</div>
+            <div className="value">
+              <span className="id-tag">{team.team_id}</span>
+            </div>
           </div>
           <div>
             <div className="label">Leader</div>

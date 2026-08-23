@@ -30,7 +30,7 @@ export default async function AdminTeamDetailPage({ params }: { params: { teamId
   return (
     <>
       <h1 className="page-title">
-        {team.team_name} <span style={{ color: "var(--color-text-muted)", fontWeight: 400 }}>· {team.team_id}</span>
+        {team.team_name} <span className="id-tag" style={{ verticalAlign: "middle" }}>{team.team_id}</span>
       </h1>
 
       <h2 className="section-title">Check-In</h2>

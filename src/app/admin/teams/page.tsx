@@ -50,7 +50,9 @@ export default async function AdminTeamsPage({
                     <Link href={`/admin/teams/${team.team_id}`}>{team.team_name}</Link>
                   </td>
                   <td>{team.leader_name}</td>
-                  <td>{team.team_id}</td>
+                  <td>
+                    <span className="id-tag">{team.team_id}</span>
+                  </td>
                   <td>{team.pitch_order ?? "—"}</td>
                   <td>
                     {team.checked_in ? (
