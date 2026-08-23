@@ -41,13 +41,28 @@ function LoginForm() {
     const { error } = await supabase.auth.signInWithOtp({
       email: email.trim().toLowerCase(),
       options: {
+        // CRITICAL: only pre-registered team leaders (imported via CSV, which
+        // creates their auth user ahead of time) may sign in. Without this,
+        // Supabase silently creates a new account for ANY email typed here —
+        // burning through email-send quota and violating the "registered
+        // team-leader emails only" rule in AGENTS.md.
+        shouldCreateUser: false,
         emailRedirectTo: `${siteUrl}/auth/callback`
       }
     });
 
     if (error) {
       setStatus("error");
-      setErrorMessage("Something went wrong sending the login link. Please try again.");
+      const message = error.message.toLowerCase();
+      if (message.includes("rate limit")) {
+        setErrorMessage("Too many login emails have been sent recently. Please wait a few minutes and try again.");
+      } else if (message.includes("signups not allowed") || message.includes("not found")) {
+        setErrorMessage(
+          "We couldn't find a registered team for this email. Please check the address or contact an organiser."
+        );
+      } else {
+        setErrorMessage("Something went wrong sending the login link. Please try again.");
+      }
       return;
     }
 
